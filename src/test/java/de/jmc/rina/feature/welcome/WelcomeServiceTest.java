@@ -1,9 +1,9 @@
 package de.jmc.rina.feature.welcome;
 
+import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.junit.jupiter.api.Test;
-
-import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
 class WelcomeServiceTest {
     @Test

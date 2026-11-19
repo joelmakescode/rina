@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Git ruft diesen Hook mit dem Pfad zur Datei mit der Commit-Nachricht auf.
+# Aktivieren (einmal pro Klon):  ./gradlew installGitHooks
+exec "$(git rev-parse --show-toplevel)/scripts/check-commit-msg.sh" --file "$1"

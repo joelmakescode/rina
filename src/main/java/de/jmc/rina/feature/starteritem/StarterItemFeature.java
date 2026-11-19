@@ -14,9 +14,9 @@ public class StarterItemFeature implements Feature {
 
     @Override
     public void enable() {
-        javaPlugin.getServer().getPluginManager().registerEvents(
-                new StarterItemListener(this.starterItemService),
-                javaPlugin
-        );
+        javaPlugin
+                .getServer()
+                .getPluginManager()
+                .registerEvents(new StarterItemListener(this.starterItemService), javaPlugin);
     }
 }

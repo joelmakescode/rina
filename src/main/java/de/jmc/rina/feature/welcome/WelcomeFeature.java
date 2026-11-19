@@ -15,9 +15,6 @@ public class WelcomeFeature implements Feature {
 
     @Override
     public void enable() {
-        javaPlugin.getServer().getPluginManager().registerEvents(
-                new WelcomeListener(welcomeService),
-                javaPlugin
-        );
+        javaPlugin.getServer().getPluginManager().registerEvents(new WelcomeListener(welcomeService), javaPlugin);
     }
 }

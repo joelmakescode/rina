@@ -1,6 +1,8 @@
 plugins {
     java
+    pmd
     id("xyz.jpenilla.run-paper") version "3.1.0"
+    id("com.diffplug.spotless") version "8.11.0"
 }
 
 group = "de.jmc.rina"
@@ -13,6 +15,30 @@ java {
 repositories {
     mavenCentral()
     maven("https://repo.papermc.io/repository/maven-public/") { name = "papermc" }
+}
+
+// Format-Checker: `./gradlew spotlessCheck` prüft, `./gradlew spotlessApply` formatiert.
+// spotlessCheck hängt automatisch an `./gradlew check`.
+spotless {
+    java {
+        palantirJavaFormat("2.103.0")
+        removeUnusedImports()
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
+    kotlinGradle {
+        target("*.gradle.kts")
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
+}
+
+// Linter: `./gradlew pmdMain pmdTest` (läuft auch bei `./gradlew check`).
+pmd {
+    toolVersion = "7.29.0"
+    ruleSetFiles = files("config/pmd/ruleset.xml")
+    ruleSets = listOf() // nur unsere eigene Regeldatei verwenden
+    isConsoleOutput = true
 }
 
 val mockitoAgent = configurations.create("mockitoAgent")
@@ -47,5 +73,12 @@ tasks {
 
     runServer {
         minecraftVersion("26.3")
+    }
+
+    // Commit-Checker lokal aktivieren: Git nutzt danach die Hooks aus .githooks/
+    register<Exec>("installGitHooks") {
+        group = "git"
+        description = "Aktiviert die Git-Hooks aus .githooks/ für diesen Klon."
+        commandLine("git", "config", "core.hooksPath", ".githooks")
     }
 }

@@ -29,6 +29,26 @@ Einen einzelnen Test laufen lassen:
 ./gradlew test --tests '*StarterItemServiceTest'
 ```
 
+## Qualitätschecks und Pipeline
+
+| Werkzeug | Prüft | Befehl |
+|---|---|---|
+| **Spotless** (palantir-java-format) | Formatierung von Java- und Gradle-Dateien | `./gradlew spotlessCheck` prüft, `./gradlew spotlessApply` formatiert |
+| **PMD** (Regeln in `config/pmd/ruleset.xml`) | Toter Code und typische Fehlerquellen | `./gradlew pmdMain pmdTest` |
+| **Commit-Checker** (`scripts/check-commit-msg.sh`) | Commit-Nachrichten nach [Conventional Commits](https://www.conventionalcommits.org/de/) | läuft als `commit-msg`-Hook |
+
+`./gradlew check` führt Format-Check, Linter und Tests gemeinsam aus.
+
+Den Commit-Checker einmal pro Klon aktivieren:
+
+```bash
+./gradlew installGitHooks
+```
+
+Danach werden Commits abgelehnt, deren erste Zeile nicht so aussieht: `<typ>(<bereich>): <beschreibung>`, z. B. `feat(starteritem): give sword only on first join`. Erlaubte Typen: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
+
+Die GitHub-Actions-Pipeline (`.github/workflows/ci.yml`) läuft bei jedem Push auf `main` und bei Pull Requests. Sie führt `./gradlew check` aus und prüft die Commit-Nachrichten der neuen Commits.
+
 ## Projektstruktur
 
 ```

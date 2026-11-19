@@ -3,8 +3,6 @@ package de.jmc.rina.feature.welcome;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
-import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
 
 public class WelcomeService {
     private final MiniMessage miniMessage = MiniMessage.miniMessage();

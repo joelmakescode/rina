@@ -1,5 +1,7 @@
 package de.jmc.rina.feature.starteritem;
 
+import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+
 import de.jmc.rina.Rina;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
@@ -10,17 +12,13 @@ import org.mockbukkit.mockbukkit.MockBukkit;
 import org.mockbukkit.mockbukkit.ServerMock;
 import org.mockbukkit.mockbukkit.entity.PlayerMock;
 
-import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
-
 class StarterItemListenerTest {
     private ServerMock serverMock;
-    private StarterItemService starterItemService;
 
     @BeforeEach
     void setUp() {
         this.serverMock = MockBukkit.mock();
         MockBukkit.load(Rina.class);
-        this.starterItemService = new StarterItemService();
     }
 
     @AfterEach

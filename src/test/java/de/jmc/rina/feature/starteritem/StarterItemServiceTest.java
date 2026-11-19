@@ -1,5 +1,7 @@
 package de.jmc.rina.feature.starteritem;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import net.kyori.adventure.key.Key;
 import org.bukkit.Material;
@@ -8,8 +10,6 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockbukkit.mockbukkit.MockBukkit;
-
-import static org.assertj.core.api.Assertions.assertThat;
 
 class StarterItemServiceTest {
     @BeforeEach
