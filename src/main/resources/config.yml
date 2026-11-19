@@ -1,0 +1,4 @@
+autosave-minutes: 5
+
+welcome:
+  message: "<green>Welcome on this Server, <player>!"
