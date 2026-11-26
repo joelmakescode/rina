@@ -1,0 +1,10 @@
+groups:
+  default:
+    permissions:
+      - "rina.default"
+
+  builder:
+    inherits:
+      - default
+    permissions:
+      - "rina.build.bypass"

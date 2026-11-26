@@ -22,7 +22,6 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
 
-      # check = spotlessCheck (Format) + pmdMain/pmdTest (Linter) + test
       - name: Gradle check
         run: ./gradlew check --continue
 
@@ -41,7 +40,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0 # ganze Historie, damit der Commit-Bereich verfügbar ist
+          fetch-depth: 0
 
       - name: Conventional Commits prüfen
         env:

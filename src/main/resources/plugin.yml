@@ -4,3 +4,8 @@ main: de.jmc.rina.Rina
 api-version: '26.3'
 description: Plgn
 author: Joel Rosenberg
+
+permissions:
+  rina.build.bypass:
+    description: Is able to build
+    default: false
